@@ -12,18 +12,15 @@
   set par(justify: true, spacing: 1.5em)
 
   // init states: date counter, show name
-  let state-date-cnt = state("date") // none or yyyymmdd
-  state-date-cnt.update(none)
-  let state-show-name = state("show-name") // true or false
-  state-show-name.update(show-name)
-  let state-todo-list = state("todo") // array of dict
-  state-todo-list.update(())
+  state("date").update(none) // none or yyyymmdd
+  state("show-name").update(show-name) // true or false
+  state("todo").update(()) // array of dict
   
   // heading rules
   set heading(numbering: "壹点壹") // chinese chapter number
   show heading: it => {
     if (it.level >= 2) { // clear date counter
-      state-date-cnt.update(none)
+      state("date").update(none)
     }
     if (it.level == 1) [
       #counter(footnote).update(0)
