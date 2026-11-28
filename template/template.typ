@@ -19,7 +19,7 @@
   // heading rules
   set heading(numbering: "壹点壹") // chinese chapter number
   show heading: it => {
-    if (it.level >= 2) { // clear date counter
+    if (it.level <= 2) { // clear date counter
       state("date").update(none)
     }
     if (it.level == 1) [
